@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sticky Wall - To Do List</title>
+    <link rel="icon" type="image/png" href="icon.png">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="menu-icon">☰</div>
+                <input type="text" class="search-box" placeholder="Search">
+            </div>
+
+            <!-- Tasks Section -->
+            <div class="sidebar-section">
+                <h3 class="section-title">TASKS</h3>
+                <ul class="nav-list">
+                    <li><a href="#" class="nav-item" data-page="upcoming">📋 Upcoming <span class="count">12</span></a></li>
+                    <li><a href="#" class="nav-item" data-page="today">📅 Today <span class="count">5</span></a></li>
+                    <li><a href="#" class="nav-item" data-page="completed">✓ Completed <span class="completed-count">0</span></a></li>
+                    <li><a href="#" class="nav-item" data-page="calendar">📆 Calendar</a></li>
+                    <li><a href="#" class="nav-item active" data-page="sticky">⭐ Sticky Wall</a></li>
+                </ul>
+            </div>
+
+            <!-- Lists Section -->
+            <div class="sidebar-section">
+                <h3 class="section-title">LISTS</h3>
+                <ul class="nav-list">
+                    <li><a href="#" class="nav-item">📌 Personal</a></li>
+                    <li><a href="#" class="nav-item">💼 Work</a></li>
+                    <li><a href="#" class="nav-item">📝 List 1</a></li>
+                </ul>
+                <button class="add-list-btn">+ Add New List</button>
+            </div>
+
+            <!-- Tags Section -->
+            <div class="sidebar-section">
+                <h3 class="section-title">TAGS</h3>
+                <div class="tags-list">
+                    <span class="tag">Tag 1</span>
+                    <span class="tag">Tag 2</span>
+                    <button class="add-tag-btn">+ Add Tag</button>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="sidebar-footer">
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Sticky Wall View -->
+            <div id="stickyView" class="view-section active">
+                <header class="main-header">
+                    <h1>Sticky Wall</h1>
+                </header>
+
+                <div class="input-section">
+                    <input 
+                        type="text" 
+                        id="titleInput" 
+                        placeholder="Note title..." 
+                        class="title-input"
+                    >
+                    <input 
+                        type="text" 
+                        id="taskInput" 
+                        placeholder="Add note content..." 
+                        class="task-input"
+                    >
+                    <button id="addBtn" class="add-button">Add Note</button>
+                </div>
+
+                <div id="tasksContainer" class="tasks-container"></div>
+            </div>
+
+            <!-- Today View -->
+            <div id="todayView" class="view-section">
+                <header class="main-header today-header">
+                    <h1>Today <span class="today-count">0</span></h1>
+                </header>
+
+                <div class="today-input-section">
+                    <button class="add-task-btn">+ Add New Task</button>
+                </div>
+
+                <div id="todayList" class="tasks-list"></div>
+            </div>
+
+            <!-- Upcoming View -->
+            <div id="upcomingView" class="view-section">
+                <header class="main-header upcoming-header">
+                    <h1>Upcoming <span class="upcoming-count">0</span></h1>
+                </header>
+
+                <div id="upcomingContent" class="upcoming-content"></div>
+            </div>
+
+            <!-- Completed View -->
+            <div id="completedView" class="view-section">
+                <header class="main-header">
+                    <h1>Completed Notes</h1>
+                </header>
+
+                <div id="completedContainer" class="tasks-container"></div>
+            </div>
+
+            <!-- Calendar View -->
+            <div id="calendarView" class="view-section">
+                <header class="main-header calendar-header">
+                    <div class="calendar-title-section">
+                        <h1 id="calendarTitle">Calendar</h1>
+                    </div>
+                    <button class="add-event-btn">Add Event</button>
+                </header>
+
+                <div class="calendar-controls">
+                    <div class="view-toggles">
+                        <button class="view-btn active" data-view="week">Week</button>
+                        <button class="view-btn" data-view="day">Day</button>
+                        <button class="view-btn" data-view="month">Month</button>
+                    </div>
+                    <div class="calendar-nav">
+                        <button class="nav-btn prev-btn">‹</button>
+                        <button class="nav-btn next-btn">›</button>
+                    </div>
+                </div>
+
+                <div id="calendarContent" class="calendar-content">
+                    <div class="week-view">
+                        <div class="day-column">
+                            <div class="day-header">WEDNESDAY</div>
+                            <div class="time-slots">
+                                <div class="time-slot">
+                                    <div class="time">09:00 AM</div>
+                                </div>
+                                <div class="time-slot">
+                                    <div class="time">10:00 AM</div>
+                                </div>
+                                <div class="time-slot">
+                                    <div class="time">11:00 AM</div>
+                                </div>
+                                <div class="time-slot">
+                                    <div class="time">12:00 PM</div>
+                                </div>
+                                <div class="time-slot">
+                                    <div class="time">01:00 PM</div>
+                                </div>
+                                <div class="time-slot">
+                                    <div class="time">02:00 PM</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="events-container">
+                            <div class="event event-1" style="top: 40px; height: 80px;">
+                                <div class="event-title">Session 1: Marketing Sprint</div>
+                            </div>
+                            <div class="event event-2" style="top: 140px; height: 60px;">
+                                <div class="event-title">Sales Catchup</div>
+                            </div>
+                            <div class="event event-3" style="top: 220px; height: 80px;">
+                                <div class="event-title">Renew driver's license</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Edit Modal -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Edit Note</h2>
+                <button class="close-btn">&times;</button>
+            </div>
+            <form id="editForm">
+                <div class="form-group">
+                    <label for="editTitle">Title:</label>
+                    <input type="text" id="editTitle" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label for="editContent">Content:</label>
+                    <textarea id="editContent" class="form-input" rows="6" required></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn-save">Save Changes</button>
+                    <button type="button" class="btn-cancel">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
